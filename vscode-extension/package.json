@@ -1,0 +1,70 @@
+{
+  "name": "ecologits-statusbar",
+  "displayName": "EcoLogits Status Bar",
+  "description": "Shows the EcoLogits environmental-impact bar for your active Claude Code session in the VSCode status bar.",
+  "version": "0.1.0",
+  "publisher": "ecologits-statusline",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude-code",
+    "ecologits",
+    "sustainability",
+    "carbon"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DuarteVi/ecologits-statusline.git"
+  },
+  "main": "./extension.js",
+  "scripts": {
+    "package": "npx --yes @vscode/vsce package --allow-missing-repository --skip-license"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ecologits.refresh",
+        "title": "EcoLogits: Refresh impact bar"
+      }
+    ],
+    "configuration": {
+      "title": "EcoLogits Status Bar",
+      "properties": {
+        "ecologits.barScriptPath": {
+          "type": "string",
+          "default": "~/.claude/ecologits-bar.sh",
+          "description": "Path to the ecologits-bar.sh script that emits the impact line. ~ is expanded to your home directory."
+        },
+        "ecologits.refreshIntervalSeconds": {
+          "type": "number",
+          "default": 15,
+          "minimum": 3,
+          "description": "How often (in seconds) to re-run the impact bar."
+        },
+        "ecologits.alignment": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "default": "right",
+          "description": "Which side of the VSCode status bar to place the impact item."
+        },
+        "ecologits.priority": {
+          "type": "number",
+          "default": 100,
+          "description": "Status bar priority. Higher numbers move the item further toward the alignment edge."
+        }
+      }
+    }
+  }
+}
